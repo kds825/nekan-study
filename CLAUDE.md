@@ -90,6 +90,13 @@
 
 진행 기록, 오답노트, 노트는 사용자 브라우저의 localStorage에만 있어 기기 간에 자동으로 공유되지 않고, 저장소에서 읽을 수 없다. 사용자는 노트 화면의 백업 파일로 옮길 수 있다. 저장소는 공개이므로 비밀번호, 고객 정보 같은 내용을 넣지 않는다.
 
+## 네칸 공부 스킬 (`.claude/skills/nekan-study/`)
+
+네칸 공부 방식(짧은 챕터, 이론 사이 바로 풀기, 필요한 칸만)을 다른 곳에서도 쓰도록 만든 스킬이다. 이 저장소에서는 Claude Code가 자동으로 읽고, 다른 곳에서는 폴더째 복사하거나 zip으로 올려 쓴다.
+- `SKILL.md`(작업 순서), `references/`(내용 규칙, JSON 형식, 챕터 지시서 틀), `scripts/check_topic.mjs`(토픽 검사), `scripts/build_page.mjs`(토픽 JSON → 한 파일짜리 학습 페이지), `assets/player.html`(학습 앱 사본).
+- 한 파일 페이지는 토픽을 `window.NEKAN_TOPICS`에 담는다. 앱은 이 값이 있으면(`STANDALONE`) 파일을 불러오지 않고, "← 공부방" 링크를 숨기며, "문제 더 만들기" 요청문을 스킬용으로 바꾼다.
+- **`apps/nekan/index.html`을 고치면 `node scripts/sync-skill.mjs`로 `assets/player.html`을 맞춘다.** 내용 원칙을 바꾸면 스킬의 `references/content-rules.md`도 함께 고친다.
+
 ## 네칸 공부: 사용자가 토픽을 말하면
 
 1. 아래 형식대로 `apps/nekan/topics/<id>.json`을 쓰고 `apps/nekan/topics/index.json`에 id를 추가한다. id는 영문 소문자, 숫자, 하이픈만 쓰고 `--`는 쓰지 않는다.
